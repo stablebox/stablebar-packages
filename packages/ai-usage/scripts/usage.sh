@@ -285,6 +285,35 @@ account_done() {
   [ "$pending" -le 1 ] || pending=$((pending - 1))
 }
 
+# Claude Code renews an expired access token with its refresh token whenever it starts, and
+# `claude doctor` starts it without asking a model anything. Renews the sign-in in Keychain item
+# $credentials of the folder $claude_folder, or of the default folder when it's empty, and backs off
+# for 15 minutes when that doesn't work, such as when Claude Code isn't installed or is signed out.
+renew_claude_signin() {
+  refresh_wait="${saved%.json}-refresh-wait"
+  if [ -f "$refresh_wait" ] && [ "$now" -lt "$(cat "$refresh_wait")" ]; then
+    return 1
+  fi
+  cli=$(find_cli claude 2>/dev/null || true)
+  set -- env -u CLAUDE_CONFIG_DIR
+  [ -z "$claude_folder" ] || set -- env CLAUDE_CONFIG_DIR="$claude_folder"
+  if [ -n "$cli" ] && run_briefly "$@" DISABLE_AUTOUPDATER=1 "$cli" doctor; then
+    renewed=$(security find-generic-password -s "$credentials" -w 2>/dev/null || true)
+    new_token=$(printf '%s' "$renewed" | plutil -extract claudeAiOauth.accessToken raw -o - - 2>/dev/null || true)
+    new_expires=$(printf '%s' "$renewed" | plutil -extract claudeAiOauth.expiresAt raw -o - - 2>/dev/null || true)
+    case $new_expires in '' | *[!0-9]*) new_expires=0 ;; esac
+    if [ -n "$new_token" ] && [ $((new_expires / 1000)) -gt "$now" ]; then
+      json=$renewed
+      token=$new_token
+      expires=$new_expires
+      rm -f "$refresh_wait"
+      return 0
+    fi
+  fi
+  echo $((now + 900)) > "$refresh_wait"
+  return 1
+}
+
 # Reads the usage of the Claude Code account whose Keychain sign-in is in $json.
 claude_usage() {
   token=$(read_json claudeAiOauth.accessToken 2>/dev/null || true)
@@ -292,6 +321,9 @@ claude_usage() {
   expires=$(read_json claudeAiOauth.expiresAt 2>/dev/null || true)
   # An expiry that's missing or not a number is unknown: the request then tells whether it still works.
   case $expires in *[!0-9]*) expires="" ;; esac
+  if [ -n "$token" ] && [ -n "$expires" ] && [ $((expires / 1000)) -le "$now" ]; then
+    renew_claude_signin || true
+  fi
   # A sign-in without a token, such as one the Keychain gave back damaged, is a note, not a failure.
   if [ -z "$token" ]; then
     json="" note="StableBar couldn't read Claude Code's sign-in from the Keychain."
@@ -370,7 +402,7 @@ both=false
 
 if $show_claude; then
   status=0
-  credentials=$(security find-generic-password -s "Claude Code-credentials$main_suffix" -w 2>/dev/null) || status=$?
+  main_signin=$(security find-generic-password -s "Claude Code-credentials$main_suffix" -w 2>/dev/null) || status=$?
   # 44: the Keychain has no Claude Code sign-in.
   if [ "$status" = 44 ] && $both; then
     show_claude=false
@@ -382,7 +414,7 @@ if $show_claude; then
     exit 1
   elif [ "$status" != 0 ]; then
     # With other providers on, a sign-in that can't be read is a note in Claude's section.
-    credentials=""
+    main_signin=""
   fi
 fi
 
@@ -403,14 +435,14 @@ read_antigravity_signin() {
   esac
 }
 
-# Finds the Antigravity CLI (`agy`), skipping any symlink into a macOS .app bundle so a desktop app
-# launcher isn't started from the bar.
-find_antigravity_cli() {
+# Finds the CLI named $1, such as `agy` or `claude`, also where the bar's PATH doesn't reach. Skips any
+# symlink into a macOS .app bundle so a desktop app launcher isn't started from the bar.
+find_cli() {
   for candidate in \
-    "$(command -v agy 2>/dev/null || true)" \
-    "$HOME/.local/bin/agy" \
-    /opt/homebrew/bin/agy \
-    /usr/local/bin/agy; do
+    "$(command -v "$1" 2>/dev/null || true)" \
+    "$HOME/.local/bin/$1" \
+    "/opt/homebrew/bin/$1" \
+    "/usr/local/bin/$1"; do
     [ -n "$candidate" ] && [ -x "$candidate" ] || continue
     target=$candidate
     depth=0
@@ -430,22 +462,15 @@ find_antigravity_cli() {
   return 1
 }
 
-# Asks the local Antigravity CLI (`agy`) to refresh its 1-hour access token in Keychain, using its
-# saved refresh token. Capped to a few seconds and backed off on failure so it never stalls the widget.
-renew_antigravity_signin() {
-  refresh_wait="$CONFIG_DIR/ai-usage-antigravity-refresh-wait"
-  if [ -f "$refresh_wait" ] && [ "$now" -lt "$(cat "$refresh_wait")" ]; then
-    return 1
-  fi
-  refresh_token=$(printf '%s' "$signin" | plutil -extract token.refresh_token raw -o - - 2>/dev/null || true)
-  [ -n "$refresh_token" ] || return 1
-  cli=$(find_antigravity_cli 2>/dev/null || true)
-  [ -n "$cli" ] || return 1
+# Runs a command from / for at most 6 seconds of the time left, so that a CLI that hangs never stalls
+# the widget. Returns the command's status, 124 when it ran out of time, or 1 when too little time is left.
+# Standard error is silenced because the shell reports a command it stopped there, as the widget's error.
+run_briefly() {
   left=$((deadline - $(date +%s)))
   [ "$left" -ge 5 ] || return 1
   cap=$((left - 2))
   [ "$cap" -le 6 ] || cap=6
-  (cd / && AGY_CLI_DISABLE_AUTO_UPDATE=true exec "$cli" models) </dev/null >/dev/null 2>&1 &
+  (cd / && exec "$@") </dev/null >/dev/null 2>&1 &
   cli_pid=$!
   ticks=0
   limit=$((cap * 5))
@@ -469,7 +494,21 @@ renew_antigravity_signin() {
   else
     wait "$cli_pid" 2>/dev/null || cli_status=$?
   fi
-  if [ "$cli_status" = 0 ]; then
+  return "$cli_status"
+} 2>/dev/null
+
+# Asks the local Antigravity CLI (`agy`) to refresh its 1-hour access token in Keychain, using its
+# saved refresh token. Backed off on failure so it isn't retried on every run.
+renew_antigravity_signin() {
+  refresh_wait="$CONFIG_DIR/ai-usage-antigravity-refresh-wait"
+  if [ -f "$refresh_wait" ] && [ "$now" -lt "$(cat "$refresh_wait")" ]; then
+    return 1
+  fi
+  refresh_token=$(printf '%s' "$signin" | plutil -extract token.refresh_token raw -o - - 2>/dev/null || true)
+  [ -n "$refresh_token" ] || return 1
+  cli=$(find_cli agy 2>/dev/null || true)
+  [ -n "$cli" ] || return 1
+  if run_briefly env AGY_CLI_DISABLE_AUTO_UPDATE=true "$cli" models; then
     read_antigravity_signin
     if [ "$signin_status" = 0 ]; then
       new_token=$(printf '%s' "$signin" | plutil -extract token.access_token raw -o - - 2>/dev/null || true)
@@ -522,7 +561,8 @@ done
 if $show_claude; then
   provider=Claude app="Claude Code" brand=claude host=api.anthropic.com saved="$CONFIG_DIR/ai-usage-claude$main_suffix.json"
   limits=$CLAUDE
-  json=$credentials
+  json=$main_signin
+  credentials="Claude Code-credentials$main_suffix" claude_folder=$CLAUDE_CONFIG_DIR
   claude_usage
   add_provider claude Claude https://claude.ai/settings/usage ""
 fi
@@ -551,7 +591,9 @@ while IFS= read -r entry; do
   limits=$CLAUDE
   plan=""
   status=0
-  json=$(security find-generic-password -s "Claude Code-credentials$suffix" -w 2>/dev/null) || status=$?
+  credentials="Claude Code-credentials$suffix" claude_folder=""
+  [ -z "$suffix" ] || claude_folder=$folder
+  json=$(security find-generic-password -s "$credentials" -w 2>/dev/null) || status=$?
   if [ "$status" = 0 ]; then
     claude_usage
   elif [ "$status" = 44 ]; then
