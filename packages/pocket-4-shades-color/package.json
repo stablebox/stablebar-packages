@@ -1,0 +1,11 @@
+{
+  "id": "pocket-4-shades-color",
+  "name": "Pocket 4-Shades Color",
+  "version": "1.0.0",
+  "kind": "theme",
+  "entry": "config.json",
+  "description": "The color handheld: a berry shell in light and a translucent purple shell in dark, cream screen keys, a red focused workspace and a blue clock, set in Silom.",
+  "author": "alexandrebucci",
+  "minimumVersion": "0.22.0",
+  "screenshot": "preview.png"
+}
