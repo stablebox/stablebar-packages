@@ -1,0 +1,769 @@
+{
+  "tokens": {
+    "surface": {
+      "light": "#ffffff",
+      "dark": "#0a0a0a"
+    },
+    "surfaceRaised": {
+      "light": "#ffffff",
+      "dark": "#141414"
+    },
+    "text": {
+      "light": "#111111",
+      "dark": "#ffffff"
+    },
+    "textMuted": {
+      "light": "#5c5c5c",
+      "dark": "#c9c9c9"
+    },
+    "accent": {
+      "light": "#552583",
+      "dark": "#fdb927"
+    },
+    "onAccent": {
+      "light": "#ffffff",
+      "dark": "#1d0f2b"
+    },
+    "track": {
+      "light": "#e6e6e6",
+      "dark": "#3a3a3a"
+    },
+    "hairline": {
+      "light": "#0000001f",
+      "dark": "#ffffff26"
+    },
+    "warning": {
+      "light": "#9a5b00",
+      "dark": "#ffd36b"
+    },
+    "critical": {
+      "light": "#b00020",
+      "dark": "#ff6b86"
+    },
+    "teamLine": {
+      "light": "#552583",
+      "dark": "#fdb927"
+    },
+    "buttonHover": {
+      "light": "#441e69",
+      "dark": "#feca5d"
+    }
+  },
+  "bar": {
+    "height": 40,
+    "spacing": 6,
+    "inset": 8,
+    "textFollowsBackground": true,
+    "style": {
+      "background": {
+        "gradient": {
+          "angle": 180,
+          "colors": [
+            {
+              "light": "#ffffff",
+              "dark": "#161616"
+            },
+            {
+              "light": "#ffffff",
+              "dark": "#161616"
+            },
+            {
+              "light": "#f4f4f4",
+              "dark": "#0e0e0e"
+            },
+            {
+              "light": "#f4f4f4",
+              "dark": "#0e0e0e"
+            },
+            {
+              "light": "#fefefe",
+              "dark": "#151515"
+            },
+            {
+              "light": "#fefefe",
+              "dark": "#151515"
+            },
+            {
+              "light": "#f3f3f3",
+              "dark": "#0e0e0e"
+            },
+            {
+              "light": "#f3f3f3",
+              "dark": "#0e0e0e"
+            },
+            {
+              "light": "#fdfdfd",
+              "dark": "#141414"
+            },
+            {
+              "light": "#fdfdfd",
+              "dark": "#141414"
+            },
+            {
+              "light": "#f2f2f2",
+              "dark": "#0d0d0d"
+            },
+            {
+              "light": "#f2f2f2",
+              "dark": "#0d0d0d"
+            },
+            {
+              "light": "#fcfcfc",
+              "dark": "#131313"
+            },
+            {
+              "light": "#fcfcfc",
+              "dark": "#131313"
+            },
+            {
+              "light": "#f1f1f1",
+              "dark": "#0c0c0c"
+            },
+            {
+              "light": "#f1f1f1",
+              "dark": "#0c0c0c"
+            },
+            {
+              "light": "#fcfcfc",
+              "dark": "#121212"
+            },
+            {
+              "light": "#fcfcfc",
+              "dark": "#121212"
+            },
+            {
+              "light": "#f1f1f1",
+              "dark": "#0c0c0c"
+            },
+            {
+              "light": "#f1f1f1",
+              "dark": "#0c0c0c"
+            },
+            {
+              "light": "#fbfbfb",
+              "dark": "#121212"
+            },
+            {
+              "light": "#fbfbfb",
+              "dark": "#121212"
+            },
+            {
+              "light": "#f0f0f0",
+              "dark": "#0c0c0c"
+            },
+            {
+              "light": "#f0f0f0",
+              "dark": "#0c0c0c"
+            },
+            {
+              "light": "#fafafa",
+              "dark": "#111111"
+            },
+            {
+              "light": "#fafafa",
+              "dark": "#111111"
+            },
+            {
+              "light": "#efefef",
+              "dark": "#0b0b0b"
+            },
+            {
+              "light": "#efefef",
+              "dark": "#0b0b0b"
+            },
+            {
+              "light": "#f9f9f9",
+              "dark": "#101010"
+            },
+            {
+              "light": "#f9f9f9",
+              "dark": "#101010"
+            },
+            {
+              "light": "#eeeeee",
+              "dark": "#0a0a0a"
+            },
+            {
+              "light": "#eeeeee",
+              "dark": "#0a0a0a"
+            },
+            {
+              "light": "#f9f9f9",
+              "dark": "#0f0f0f"
+            },
+            {
+              "light": "#f9f9f9",
+              "dark": "#0f0f0f"
+            },
+            {
+              "light": "#eeeeee",
+              "dark": "#0a0a0a"
+            },
+            {
+              "light": "#eeeeee",
+              "dark": "#0a0a0a"
+            },
+            {
+              "light": "#f8f8f8",
+              "dark": "#0e0e0e"
+            },
+            {
+              "light": "#f8f8f8",
+              "dark": "#0e0e0e"
+            },
+            {
+              "light": "#ededed",
+              "dark": "#090909"
+            },
+            {
+              "light": "#ededed",
+              "dark": "#090909"
+            },
+            {
+              "light": "#f7f7f7",
+              "dark": "#0e0e0e"
+            },
+            {
+              "light": "#f7f7f7",
+              "dark": "#0e0e0e"
+            },
+            {
+              "light": "#ececec",
+              "dark": "#090909"
+            },
+            {
+              "light": "#ececec",
+              "dark": "#090909"
+            },
+            {
+              "light": "#f6f6f6",
+              "dark": "#0d0d0d"
+            },
+            {
+              "light": "#f6f6f6",
+              "dark": "#0d0d0d"
+            },
+            {
+              "light": "#ebebeb",
+              "dark": "#080808"
+            },
+            {
+              "light": "#ebebeb",
+              "dark": "#080808"
+            },
+            {
+              "light": "#f6f6f6",
+              "dark": "#0c0c0c"
+            },
+            {
+              "light": "#f6f6f6",
+              "dark": "#0c0c0c"
+            },
+            {
+              "light": "#ebebeb",
+              "dark": "#080808"
+            },
+            {
+              "light": "#ebebeb",
+              "dark": "#080808"
+            },
+            {
+              "light": "#f5f5f5",
+              "dark": "#0b0b0b"
+            },
+            {
+              "light": "#f5f5f5",
+              "dark": "#0b0b0b"
+            },
+            {
+              "light": "#eaeaea",
+              "dark": "#070707"
+            },
+            {
+              "light": "#eaeaea",
+              "dark": "#070707"
+            },
+            {
+              "light": "#f4f4f4",
+              "dark": "#0a0a0a"
+            },
+            {
+              "light": "#f4f4f4",
+              "dark": "#0a0a0a"
+            },
+            {
+              "light": "#e9e9e9",
+              "dark": "#060606"
+            },
+            {
+              "light": "#e9e9e9",
+              "dark": "#060606"
+            },
+            {
+              "light": "#f3f3f3",
+              "dark": "#0a0a0a"
+            },
+            {
+              "light": "#f3f3f3",
+              "dark": "#0a0a0a"
+            },
+            {
+              "light": "#e8e8e8",
+              "dark": "#060606"
+            },
+            {
+              "light": "#e8e8e8",
+              "dark": "#060606"
+            },
+            {
+              "light": "#f3f3f3",
+              "dark": "#090909"
+            },
+            {
+              "light": "#f3f3f3",
+              "dark": "#090909"
+            },
+            {
+              "light": "#e8e8e8",
+              "dark": "#060606"
+            },
+            {
+              "light": "#e8e8e8",
+              "dark": "#060606"
+            },
+            {
+              "light": "#f2f2f2",
+              "dark": "#080808"
+            },
+            {
+              "light": "#f2f2f2",
+              "dark": "#080808"
+            },
+            {
+              "light": "#e7e7e7",
+              "dark": "#050505"
+            },
+            {
+              "light": "#e7e7e7",
+              "dark": "#050505"
+            },
+            {
+              "light": "#f1f1f1",
+              "dark": "#070707"
+            },
+            {
+              "light": "#f1f1f1",
+              "dark": "#070707"
+            },
+            {
+              "light": "#e6e6e6",
+              "dark": "#050505"
+            },
+            {
+              "light": "#e6e6e6",
+              "dark": "#050505"
+            },
+            {
+              "light": "#f0f0f0",
+              "dark": "#060606"
+            },
+            {
+              "light": "#f0f0f0",
+              "dark": "#060606"
+            },
+            {
+              "light": "#e5e5e5",
+              "dark": "#040404"
+            },
+            {
+              "light": "#e5e5e5",
+              "dark": "#040404"
+            }
+          ],
+          "locations": [
+            0.0,
+            0.03,
+            0.0301,
+            0.05,
+            0.05001,
+            0.08,
+            0.0801,
+            0.1,
+            0.10001,
+            0.13,
+            0.1301,
+            0.15,
+            0.15001,
+            0.18,
+            0.1801,
+            0.2,
+            0.20001,
+            0.23,
+            0.2301,
+            0.25,
+            0.25001,
+            0.28,
+            0.2801,
+            0.3,
+            0.30001,
+            0.33,
+            0.3301,
+            0.35,
+            0.35001,
+            0.38,
+            0.3801,
+            0.4,
+            0.40001,
+            0.43,
+            0.4301,
+            0.45,
+            0.45001,
+            0.48,
+            0.4801,
+            0.5,
+            0.50001,
+            0.53,
+            0.5301,
+            0.55,
+            0.55001,
+            0.58,
+            0.5801,
+            0.6,
+            0.60001,
+            0.63,
+            0.6301,
+            0.65,
+            0.65001,
+            0.68,
+            0.6801,
+            0.7,
+            0.70001,
+            0.73,
+            0.7301,
+            0.75,
+            0.75001,
+            0.78,
+            0.7801,
+            0.8,
+            0.80001,
+            0.83,
+            0.8301,
+            0.85,
+            0.85001,
+            0.88,
+            0.8801,
+            0.9,
+            0.90001,
+            0.93,
+            0.9301,
+            0.95,
+            0.95001,
+            0.98,
+            0.9801,
+            1.0
+          ]
+        }
+      },
+      "borderWidth": 0,
+      "borderColor": null
+    }
+  },
+  "defaults": {
+    "foreground": "@token.text",
+    "background": {
+      "gradient": {
+        "angle": 180,
+        "colors": [
+          "#00000000",
+          "#00000000",
+          "#552583",
+          "#552583",
+          "#fdb927",
+          "#fdb927"
+        ],
+        "locations": [
+          0.0,
+          0.925,
+          0.9251,
+          0.9625,
+          0.9626,
+          1.0
+        ]
+      }
+    },
+    "borderColor": null,
+    "borderWidth": 0,
+    "cornerRadius": 0,
+    "shadowFrom": "shape",
+    "shadowColor": "#00000000",
+    "shadowRadius": 0,
+    "shadowOffsetX": 0,
+    "shadowOffsetY": 0,
+    "accent": "@token.accent",
+    "accentText": "@token.onAccent",
+    "fontName": "system",
+    "fontSize": 13,
+    "fontWeight": "semibold",
+    "iconSize": 14,
+    "height": 40,
+    "offsetY": 0,
+    "paddingHorizontal": 9,
+    "paddingVertical": 0,
+    "spacing": 5,
+    "states": {
+      "hover": {
+        "background": {
+          "gradient": {
+            "angle": 180,
+            "colors": [
+              {
+                "light": "#55258314",
+                "dark": "#ffffff17"
+              },
+              {
+                "light": "#55258314",
+                "dark": "#ffffff17"
+              },
+              "#552583",
+              "#552583",
+              "#fdb927",
+              "#fdb927"
+            ],
+            "locations": [
+              0.0,
+              0.925,
+              0.9251,
+              0.9625,
+              0.9626,
+              1.0
+            ]
+          }
+        }
+      },
+      "open": {
+        "background": {
+          "gradient": {
+            "angle": 180,
+            "colors": [
+              {
+                "light": "#55258329",
+                "dark": "#ffffff29"
+              },
+              {
+                "light": "#55258329",
+                "dark": "#ffffff29"
+              },
+              "#552583",
+              "#552583",
+              "#fdb927",
+              "#fdb927"
+            ],
+            "locations": [
+              0.0,
+              0.925,
+              0.9251,
+              0.9625,
+              0.9626,
+              1.0
+            ]
+          }
+        }
+      },
+      "active": {
+        "foreground": "@token.accent",
+        "accent": "@token.accent"
+      },
+      "muted": {
+        "foreground": "@token.textMuted"
+      },
+      "warning": {
+        "foreground": "@token.warning",
+        "accent": "@token.warning"
+      },
+      "critical": {
+        "foreground": "@token.critical",
+        "accent": "@token.critical"
+      }
+    }
+  },
+  "workspaceDefaults": {
+    "indicator": "underline",
+    "indicatorStyle": {
+      "width": 14,
+      "height": 3.0,
+      "cornerRadius": 0,
+      "placement": "belowBar",
+      "offsetY": -3.0,
+      "background": {
+        "gradient": {
+          "angle": 180,
+          "colors": [
+            "#00000000",
+            "#00000000",
+            "#552583",
+            "#552583",
+            "#fdb927",
+            "#fdb927"
+          ],
+          "locations": [
+            0.0,
+            1e-05,
+            0.0001,
+            0.5,
+            0.5001,
+            1.0
+          ]
+        }
+      },
+      "states": {
+        "visible": {
+          "background": "@token.textMuted"
+        }
+      }
+    },
+    "style": {
+      "height": 20,
+      "paddingHorizontal": 5,
+      "cornerRadius": 3,
+      "foreground": "@token.textMuted",
+      "fontName": "system",
+      "fontSize": 13,
+      "fontWeight": "bold",
+      "spacing": 3,
+      "states": {
+        "focused": {
+          "foreground": "@token.accent"
+        },
+        "empty": {
+          "foreground": "@token.textMuted"
+        }
+      }
+    },
+    "appStyle": {
+      "width": 14,
+      "height": 14
+    }
+  },
+  "roles": {
+    "time": {
+      "fontName": "@setting.clockFont",
+      "fontSize": 20,
+      "fontWeight": "bold",
+      "shadowFrom": "content",
+      "shadowColor": "#ff3b2fd9",
+      "shadowRadius": 3,
+      "shadowOffsetX": 0,
+      "shadowOffsetY": 0
+    },
+    "primary": {
+      "foreground": "@token.text"
+    },
+    "secondary": {
+      "foreground": "@token.textMuted"
+    },
+    "heading": {
+      "foreground": "@token.accent",
+      "fontName": "system",
+      "fontWeight": "bold",
+      "fontSize": 14
+    },
+    "key": {
+      "foreground": "@token.textMuted"
+    },
+    "value": {
+      "foreground": "@token.text",
+      "fontWeight": "semibold"
+    },
+    "button": {
+      "background": "@token.accent",
+      "foreground": "@token.onAccent",
+      "fontName": "system",
+      "fontWeight": "semibold",
+      "fontSize": 13,
+      "cornerRadius": 3,
+      "paddingHorizontal": 12,
+      "paddingVertical": 5,
+      "states": {
+        "hover": {
+          "background": "@token.buttonHover"
+        }
+      }
+    },
+    "meter": {
+      "accent": "@token.accent",
+      "background": "@token.track",
+      "cornerRadius": 3
+    },
+    "slider": {
+      "accent": "@token.accent",
+      "background": "@token.track",
+      "cornerRadius": 4,
+      "height": 20
+    },
+    "separator": {
+      "background": "@token.hairline",
+      "height": 1
+    }
+  },
+  "popupDefaults": {
+    "foreground": "@token.text",
+    "background": "@token.surfaceRaised",
+    "borderColor": "@token.teamLine",
+    "borderWidth": 1.5,
+    "cornerRadius": 6,
+    "shadowColor": {
+      "light": "#0000002e",
+      "dark": "#00000080"
+    },
+    "shadowRadius": 10,
+    "shadowOffsetY": 4,
+    "fontName": "system",
+    "fontSize": 13,
+    "fontWeight": "regular",
+    "paddingHorizontal": 14,
+    "paddingVertical": 13,
+    "spacing": 9
+  },
+  "groups": {
+    "scoreboard": {
+      "style": {
+        "background": {
+          "gradient": {
+            "angle": 180,
+            "colors": [
+              "#00000000",
+              "#00000000",
+              "#2e2e2e",
+              "#2e2e2e",
+              "#1c1c1c",
+              "#000000",
+              "#2e2e2e",
+              "#2e2e2e",
+              "#00000000",
+              "#00000000"
+            ],
+            "locations": [
+              0,
+              0.175,
+              0.17509999999999998,
+              0.19999999999999998,
+              0.20009999999999997,
+              0.7998999999999999,
+              0.7999999999999999,
+              0.8249,
+              0.825,
+              1
+            ]
+          }
+        },
+        "foreground": "#ff3b2f",
+        "paddingHorizontal": 4
+      },
+      "members": [
+        {
+          "type": "clock"
+        }
+      ]
+    }
+  }
+}

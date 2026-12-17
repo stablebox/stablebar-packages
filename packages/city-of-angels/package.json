@@ -1,0 +1,23 @@
+{
+  "id": "city-of-angels",
+  "name": "City of Angels",
+  "version": "1.0.0",
+  "kind": "theme",
+  "entry": "config.json",
+  "description": "A ribbed white bar in light and black in dark, widgets underlined in purple and gold along the bottom edge, and a red scoreboard clock, in LED digits once Doto is installed and the clock takes the Time role.",
+  "author": "alexandrebucci",
+  "minimumVersion": "0.22.0",
+  "settings": {
+    "clockFont": {
+      "type": "string",
+      "title": "Scoreboard font",
+      "default": "Doto",
+      "choices": [
+        "Doto",
+        "system"
+      ],
+      "description": "Every clock turns into a red scoreboard. For LED digits, install Doto (brew install --cask font-doto, or Google Fonts), then select your clock in Settings → Widgets and choose More → Role → Time."
+    }
+  },
+  "screenshot": "preview.png"
+}
