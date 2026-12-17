@@ -1,8 +1,8 @@
 {
   "id": "ai-usage",
   "name": "AI usage",
-  "version": "1.6.0",
-  "description": "Shows your Claude Code, Codex and Antigravity limits in one widget, with reset countdowns and weekly pace, using the sign-ins those tools already keep. With Antigravity's CLI (agy) 1.5.22 or later installed, agy reports Antigravity's limits and keeps its sign-in current.",
+  "version": "1.6.1",
+  "description": "Shows your Claude Code, Codex and Antigravity limits in one widget, with reset countdowns and weekly pace, using the sign-ins those tools already keep and renewing an expired Claude Code sign-in with its CLI when installed. With Antigravity's CLI (agy) 1.5.22 or later installed, agy reports Antigravity's limits and keeps its sign-in current.",
   "author": "Seb-GRAF",
   "repository": "https://github.com/Seb-GRAF/stablebar-packages",
   "entry": "config.json",
