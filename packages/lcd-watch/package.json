@@ -1,0 +1,11 @@
+{
+  "id": "lcd-watch",
+  "name": "LCD Watch",
+  "version": "1.0.0",
+  "kind": "theme",
+  "entry": "config.json",
+  "description": "A digital watch: gray-green LCD keys in a dark brushed steel bezel in light, and a backlit blue-green screen in a black resin case in dark, set in DIN Alternate.",
+  "author": "alexandrebucci",
+  "minimumVersion": "0.22.0",
+  "screenshot": "preview.png"
+}
