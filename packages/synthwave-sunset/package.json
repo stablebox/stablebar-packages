@@ -1,0 +1,11 @@
+{
+  "id": "synthwave-sunset",
+  "name": "Synthwave Sunset",
+  "version": "1.0.0",
+  "kind": "theme",
+  "entry": "config.json",
+  "description": "An 80s night drive: neon pink keys glowing on a violet horizon, an orange-to-magenta focused workspace and a sunset clock, set in Futura. Dawn pastels in light.",
+  "author": "alexandrebucci",
+  "minimumVersion": "0.22.0",
+  "screenshot": "preview.png"
+}
