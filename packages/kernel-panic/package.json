@@ -1,0 +1,11 @@
+{
+  "id": "kernel-panic",
+  "name": "Kernel Panic",
+  "version": "1.0.0",
+  "kind": "theme",
+  "entry": "config.json",
+  "description": "A crash screen: white on bright blue in light, and a black console with a red clock in dark, set in Menlo with the focused workspace in reverse video.",
+  "author": "alexandrebucci",
+  "minimumVersion": "0.22.0",
+  "screenshot": "preview.png"
+}
