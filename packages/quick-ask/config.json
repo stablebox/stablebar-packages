@@ -169,6 +169,7 @@
                           "foreground": "@token.textMuted"
                         }
                       },
+                      { "type": "button", "title": "Sign in…", "onClick": "open stablebar://assistants", "hideWhenEmpty": "signIn" },
                       {
                         "type": "row",
                         "hideWhenEmpty": "actions",

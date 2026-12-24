@@ -1,13 +1,13 @@
 {
   "id": "quick-ask",
   "name": "Quick ask",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Ask Claude Code or Codex from the bar in a quick chat. Choose the model and effort, follow up, copy or retry an answer, and drag the chat anywhere to keep it on screen. Needs claude or codex signed in.",
   "author": "Seb-GRAF",
   "repository": "https://github.com/Seb-GRAF/stablebar-packages",
   "entry": "config.json",
   "screenshot": "preview.png",
-  "minimumVersion": "0.14.0",
+  "minimumVersion": "0.25.0",
   "requires": [
     "jq"
   ],

@@ -54,6 +54,7 @@ def chosen: select(. != null and . != "");
         status: (if $arriving and ($answer.answer // "") == "" then "Thinking" else "" end),
         thoughts: (if $arriving and ($answer.answer // "") == "" then ($answer.thinking // "" | if length > 600 then "…" + .[-600:] else . end) else "" end),
         note: (if ($answer.error // "") != "" then "Couldn’t answer: \($answer.error)" elif .stopped == true then "Stopped." else "" end),
+        signIn: (if ($answer.error // "") | test("not logged in|run /login"; "i") then "1" else "" end),
         copy: $copy,
         retry: $retry,
         actions: (if $copy + $retry == "" then "" else "1" end)
