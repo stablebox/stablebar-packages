@@ -295,9 +295,7 @@ add_provider() {
   divider=""
   [ -z "$popup" ] || divider=",\"divider\":\"1\""
   popup="$popup${popup:+,}{$image,\"header\":\"$(json_escape "$2")\",\"plan\":\"$plan\"$divider}"
-  sign_in=""
-  case $note in *"signed in on this Mac"*) sign_in=",\"signIn\":\"1\"" ;; esac
-  [ -z "$note" ] || popup="$popup,{\"note\":\"$(json_escape "$note")\"$sign_in}"
+  [ -z "$note" ] || popup="$popup,{\"note\":\"$(json_escape "$note")\"}"
   [ -z "$notice" ] || popup="$popup,{\"note\":\"$(json_escape "$notice")\"}"
   popup="$popup${rows:+,}$rows"
   [ -z "$3" ] || popup="$popup,{\"dashboard\":\"$3\"}"
@@ -478,6 +476,10 @@ for shown in $show_claude $show_codex $show_antigravity; do
   ! $shown || on=$((on + 1))
 done
 [ -z "$extras" ] || on=$((on + 1))
+if [ "$on" = 0 ]; then
+  echo "Claude, Codex and Antigravity are all off in AI usage's settings." >&2
+  exit 1
+fi
 both=false
 [ "$on" -le 1 ] || both=true
 
