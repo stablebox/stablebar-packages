@@ -36,7 +36,7 @@
           "styleField": "look",
           "style": { "spacing": 5 },
           "children": [
-            { "type": "image", "source": "logo", "tinted": true, "styleField": "brand", "style": { "width": 14, "height": 14, "cornerRadius": 0 } },
+            { "type": "image", "source": "logo", "tinted": true, "styleField": "brand", "hideWhenEmpty": "logo", "style": { "width": 14, "height": 14, "cornerRadius": 0 } },
             {
               "type": "row",
               "hideWhenEmpty": "stacked",
@@ -172,6 +172,7 @@
                       { "type": "field", "field": "note", "wrap": true, "alignment": "leading", "style": { "foreground": "@token.textMuted" } }
                     ]
                   },
+                  { "type": "button", "title": "Sign in…", "onClick": "open stablebar://assistants", "hideWhenEmpty": "signIn" },
                   {
                     "type": "column",
                     "hideWhenEmpty": "title",
@@ -205,8 +206,8 @@
                 ]
               }
             },
-            { "type": "divider" },
-            { "type": "field", "field": "updated", "style": { "foreground": "@token.textMuted" } }
+            { "type": "divider", "hideWhenEmpty": "updated" },
+            { "type": "field", "field": "updated", "hideWhenEmpty": "updated", "style": { "foreground": "@token.textMuted" } }
           ]
         }
       }
