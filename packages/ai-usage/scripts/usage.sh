@@ -279,6 +279,13 @@ logo() {
   printf '"logo":"%s","brand":"%s"' "$(json_escape "$PACKAGE_DIR/icons/$1.png")" "$1"
 }
 
+# Shows note $1 with a button that opens StableBar's AI assistants, in place of limits, and ends the script.
+signed_out_view() {
+  printf '{"text":"Sign in","tooltip":"%s","lists":{"popup":[{"note":"%s","signIn":"1"}],"bar":[{"name":"Sign in","stacked":"1"}]}}\n' \
+    "$(json_escape "$1")" "$(json_escape "$1")"
+  exit 0
+}
+
 # Adds a provider's section to the popup and, with data, its group to the bar: $1 is its logo, $2 its
 # title, $3 its usage dashboard, if any, and $4 the account's name on the bar, if any. $brand, which
 # colors the rows of its limits, is $1 too.
@@ -288,7 +295,9 @@ add_provider() {
   divider=""
   [ -z "$popup" ] || divider=",\"divider\":\"1\""
   popup="$popup${popup:+,}{$image,\"header\":\"$(json_escape "$2")\",\"plan\":\"$plan\"$divider}"
-  [ -z "$note" ] || popup="$popup,{\"note\":\"$(json_escape "$note")\"}"
+  sign_in=""
+  case $note in *"signed in on this Mac"*) sign_in=",\"signIn\":\"1\"" ;; esac
+  [ -z "$note" ] || popup="$popup,{\"note\":\"$(json_escape "$note")\"$sign_in}"
   [ -z "$notice" ] || popup="$popup,{\"note\":\"$(json_escape "$notice")\"}"
   popup="$popup${rows:+,}$rows"
   [ -z "$3" ] || popup="$popup,{\"dashboard\":\"$3\"}"
@@ -479,8 +488,7 @@ if $show_claude; then
   if [ "$status" = 44 ] && $both; then
     show_claude=false
   elif [ "$status" = 44 ]; then
-    echo "Claude Code isn't signed in on this Mac. Sign in to Claude Code to see its limits." >&2
-    exit 1
+    signed_out_view "Claude Code isn't signed in on this Mac. Sign in to Claude Code to see its limits."
   elif [ "$status" != 0 ] && ! $both; then
     echo "StableBar couldn't read Claude Code's sign-in from the Keychain." >&2
     exit 1
@@ -513,8 +521,7 @@ if $show_codex && [ ! -f "$HOME/.codex/auth.json" ]; then
     codex_cli=$(find_codex_cli || true)
   fi
   if [ -z "$codex_cli" ] && ! $both; then
-    echo "Codex isn't signed in on this Mac. Sign in to Codex to see its limits." >&2
-    exit 1
+    signed_out_view "Codex isn't signed in on this Mac. Sign in to Codex to see its limits."
   fi
   [ -n "$codex_cli" ] || show_codex=false
 fi
@@ -751,8 +758,7 @@ if $show_antigravity && [ -z "$antigravity_cli" ]; then
   if [ "$status" = 44 ] && $both; then
     show_antigravity=false
   elif [ "$status" = 44 ]; then
-    echo "Antigravity isn't signed in on this Mac. Sign in to Antigravity to see its limits." >&2
-    exit 1
+    signed_out_view "Antigravity isn't signed in on this Mac. Sign in to Antigravity to see its limits."
   elif [ "$status" != 0 ] || ! printf '%s' "$signin" | plutil -extract token.access_token raw -o - - >/dev/null 2>&1; then
     signin_problem="StableBar couldn't read Antigravity's sign-in from the Keychain."
     if ! $both; then
@@ -763,8 +769,7 @@ if $show_antigravity && [ -z "$antigravity_cli" ]; then
 fi
 
 if ! $show_claude && ! $show_codex && ! $show_antigravity && [ -z "$extras" ]; then
-  echo "None of Claude Code, Codex and Antigravity is signed in on this Mac." >&2
-  exit 1
+  signed_out_view "None of Claude Code, Codex and Antigravity is signed in on this Mac."
 fi
 
 # The accounts still to come, each with at most one request, which share the time left.
@@ -1019,7 +1024,9 @@ END
 fi
 
 if [ -z "$bar" ]; then
-  echo "${failures:-None of Claude Code, Codex and Antigravity is signed in on this Mac.}" >&2
+  failures=${failures:-None of Claude Code, Codex and Antigravity is signed in on this Mac.}
+  case $failures in *"signed in on this Mac"*) signed_out_view "$failures" ;; esac
+  echo "$failures" >&2
   exit 1
 fi
 
