@@ -324,8 +324,9 @@ account_done() {
   [ "$pending" -le 1 ] || pending=$((pending - 1))
 }
 
-# Claude Code renews an expired access token with its refresh token whenever it starts, and
-# `claude doctor` starts it without asking a model anything. Renews the sign-in in Keychain item
+# Claude Code renews an expired access token with its refresh token when it starts, and `claude doctor`
+# starts it without asking a model anything. With CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC it doesn't
+# renew, so the run must not set that. Renews the sign-in in Keychain item
 # $credentials of the folder $claude_folder, or of the default folder when it's empty, and backs off
 # for 15 minutes when that doesn't work, such as when Claude Code isn't installed or is signed out.
 renew_claude_signin() {
@@ -340,17 +341,16 @@ renew_claude_signin() {
     echo $((now + 900)) > "$refresh_wait"
     return 1
   fi
-  # At most 6 seconds of the time left, so that a Claude Code that hangs never stalls the widget.
-  # If too little time is left to try, skip without backing off so the next run can try.
+  # At most 6 seconds, so that a Claude Code that hangs never stalls the widget. With less time left,
+  # skip without backing off so the next run can try: one stopped early can lose the renewed sign-in,
+  # and the accounts still to come need time for their requests.
   left=$((deadline - $(date +%s)))
-  if [ "$left" -lt 5 ]; then
+  if [ "$left" -lt 8 ]; then
     return 1
   fi
   set -- env -u CLAUDE_CONFIG_DIR
   [ -z "$claude_folder" ] || set -- env CLAUDE_CONFIG_DIR="$claude_folder"
-  cap=$((left - 2))
-  [ "$cap" -le 6 ] || cap=6
-  run_capped "$cap" /dev/null "$@" DISABLE_AUTOUPDATER=1 "$cli" doctor
+  run_capped 6 /dev/null "$@" DISABLE_AUTOUPDATER=1 "$cli" doctor
   # Read the Keychain item back whatever `doctor` returned: it can renew the token and still exit
   # non-zero or hit the 6-second cap, and the token and expiry below already show whether it worked.
   renewed=$(security find-generic-password -s "$credentials" -w 2>/dev/null || true)
