@@ -287,11 +287,11 @@ signed_out_view() {
 }
 
 # The initials of name $1: of its first two words, or the first two letters of a single word. Perl reads
-# UTF-8 whatever the locale, so an accented letter stays whole.
+# UTF-8 whatever the locale, and \X takes a letter with its accents, also when they're separate characters.
 initials() {
   [ -n "$1" ] || return 0
   printf '%s' "$1" | perl -CS -0777 -ne \
-    '@words = /[\p{L}\p{N}]+/g; print uc(@words > 1 ? join("", map { substr($_, 0, 1) } @words[0, 1]) : substr($words[0] // "", 0, 2))'
+    '@words = /[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/g; print uc(join "", @words > 1 ? map { /^\X/g } @words[0, 1] : ($words[0] // "") =~ /^\X{1,2}/g)'
 }
 
 # Adds a provider's section to the popup and, with data, its group to the bar: $1 is its logo, $2 its
@@ -485,6 +485,11 @@ read_entry() {
   case $folder in \~/*) folder="$HOME/${folder#\~/}" ;; esac
   suffix=""
   [ "$folder" = "$HOME/.claude" ] || suffix=$(hashed "$folder")
+  # The folder CLAUDE_CONFIG_DIR names is the main account's, also when that is ~/.claude itself.
+  case $CLAUDE_CONFIG_DIR in
+    "") ;;
+    "$folder" | "$written") suffix=$main_suffix ;;
+  esac
 }
 
 # An entry with the main account's folder only names that account.
