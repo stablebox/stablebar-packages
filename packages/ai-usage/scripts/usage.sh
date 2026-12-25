@@ -286,9 +286,17 @@ signed_out_view() {
   exit 0
 }
 
+# The initials of name $1: of its first two words, or the first two letters of a single word. Perl reads
+# UTF-8 whatever the locale, so an accented letter stays whole.
+initials() {
+  [ -n "$1" ] || return 0
+  printf '%s' "$1" | perl -CS -0777 -ne \
+    '@words = /[\p{L}\p{N}]+/g; print uc(@words > 1 ? join("", map { substr($_, 0, 1) } @words[0, 1]) : substr($words[0] // "", 0, 2))'
+}
+
 # Adds a provider's section to the popup and, with data, its group to the bar: $1 is its logo, $2 its
-# title, $3 its usage dashboard, if any, and $4 the account's name on the bar, if any. $brand, which
-# colors the rows of its limits, is $1 too.
+# title, $3 its usage dashboard, if any, and $4 the account's name, if any, whose
+# initials go on the logo. $brand, which colors the rows of its limits, is $1 too.
 add_provider() {
   image=$(logo "$1")
   plan=$(json_escape "$(printf '%s' "$plan" | awk '{ print toupper(substr($0, 1, 1)) substr($0, 2) }')")
@@ -302,7 +310,7 @@ add_provider() {
   if [ -n "$json" ]; then
     look=""
     [ -z "$note" ] || look=",\"look\":\"stale\""
-    bar="$bar${bar:+,}{$group$image,\"name\":\"$(json_escape "$4")\",\"$arrangement\":\"1\"$columns$look}"
+    bar="$bar${bar:+,}{$group$image,\"badge\":\"$(json_escape "$(initials "$4")")\",\"$arrangement\":\"1\"$columns$look}"
     [ "$data_time" -ge "$updated" ] || updated=$data_time
   else
     failures="$failures${failures:+ }$note"
@@ -463,6 +471,34 @@ main_suffix=""
 extras=""
 # One entry per line, without blank entries, so that counting and reading them agree.
 [ "$CLAUDE" = Off ] || extras=$(printf '%s' "$CLAUDE_ACCOUNTS" | tr ',' '\n' | sed 's/^ *//; s/ *$//' | grep -v '^$' || true)
+
+# Reads $entry into $name, $written (the folder as entered), $folder and its Keychain $suffix.
+read_entry() {
+  case $entry in
+    *=*)
+      name=$(printf '%s' "${entry%%=*}" | sed 's/ *$//')
+      written=$(printf '%s' "${entry#*=}" | sed 's/^ *//')
+      ;;
+    *) name="" written=$entry ;;
+  esac
+  folder=$written
+  case $folder in \~/*) folder="$HOME/${folder#\~/}" ;; esac
+  suffix=""
+  [ "$folder" = "$HOME/.claude" ] || suffix=$(hashed "$folder")
+}
+
+# An entry with the main account's folder only names that account.
+main_name=""
+while IFS= read -r entry; do
+  [ -n "$entry" ] || continue
+  read_entry
+  if [ "$suffix" = "$main_suffix" ] && [ -n "$name" ]; then
+    main_name=$name
+    break
+  fi
+done <<END
+$extras
+END
 
 # With more than one account on, the widget shows the ones signed in on this Mac. One on alone must be.
 show_claude=true
@@ -783,31 +819,20 @@ done
 [ "$pending" -ge 1 ] || pending=1
 
 if $show_claude; then
-  provider=Claude app="Claude Code" brand=claude host=api.anthropic.com saved="$state_dir/ai-usage-claude$main_suffix.json"
+  provider="Claude${main_name:+ $(json_escape "$main_name")}" app="Claude Code" brand=claude host=api.anthropic.com saved="$state_dir/ai-usage-claude$main_suffix.json"
   limits=$CLAUDE
   json=$main_signin
   credentials="Claude Code-credentials$main_suffix" claude_folder=$CLAUDE_CONFIG_DIR
   claude_usage
-  add_provider claude Claude https://claude.ai/settings/usage ""
+  add_provider claude "Claude${main_name:+ · $main_name}" https://claude.ai/settings/usage "$main_name"
 fi
 
 # The Keychain items already shown, so that a folder listed twice, or the main account's, shows once.
 seen="[$main_suffix]"
 while IFS= read -r entry; do
-  entry=$(printf '%s' "$entry" | sed 's/^ *//; s/ *$//')
   # Without extra accounts, the loop reads one empty line.
   [ -n "$entry" ] || continue
-  case $entry in
-    *=*)
-      name=$(printf '%s' "${entry%%=*}" | sed 's/ *$//')
-      written=$(printf '%s' "${entry#*=}" | sed 's/^ *//')
-      ;;
-    *) name="" written=$entry ;;
-  esac
-  folder=$written
-  case $folder in \~/*) folder="$HOME/${folder#\~/}" ;; esac
-  suffix=""
-  [ "$folder" = "$HOME/.claude" ] || suffix=$(hashed "$folder")
+  read_entry
   case $seen in *"[$suffix]"*) account_done; continue ;; esac
   seen="${seen}[$suffix]"
   heading=${name:-$written}
@@ -825,7 +850,7 @@ while IFS= read -r entry; do
   else
     json="" note="StableBar couldn't read the sign-in for $written from the Keychain."
   fi
-  # Only a name the entry gives goes on the bar; the popup and the tooltip name the folder otherwise.
+  # Only a name the entry gives has initials on the bar; the popup and the tooltip name the folder otherwise.
   add_provider claude "Claude · $heading" https://claude.ai/settings/usage "$name"
 done <<END
 $extras
