@@ -579,7 +579,8 @@ read_antigravity_signin() {
 }
 
 # Finds the CLI named $1, such as `agy` or `claude`, also where the bar's PATH doesn't reach. Skips any
-# symlink into a macOS .app bundle so a desktop app launcher isn't started from the bar.
+# symlink into a macOS .app bundle so a desktop app launcher isn't started from the bar, except Claude
+# Code's own: its installer puts the CLI in claude.app, while the desktop app is Claude.app.
 find_cli() {
   for candidate in \
     "$(command -v "$1" 2>/dev/null || true)" \
@@ -598,7 +599,10 @@ find_cli() {
       esac
       depth=$((depth + 1))
     done
-    case $target in *.app/* | *.app) continue ;; esac
+    case $target in
+      */claude.app/Contents/MacOS/claude) ;;
+      *.app/* | *.app) continue ;;
+    esac
     printf '%s' "$candidate"
     return 0
   done
