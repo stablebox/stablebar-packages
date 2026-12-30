@@ -1,0 +1,10 @@
+{
+  "id": "vrm-toolbar",
+  "name": "VRM Toolbar",
+  "version": "1.0.0",
+  "entry": "config.json",
+  "description": "Shows your Victron VRM battery, solar and tank values from the VRM Toolbar app, which must be running.",
+  "author": "svenwal",
+  "repository": "https://github.com/svenwal/VRM-Toolbar",
+  "screenshot": "preview.png"
+}

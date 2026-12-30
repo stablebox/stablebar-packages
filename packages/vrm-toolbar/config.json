@@ -1,0 +1,12 @@
+{
+  "widgets": [
+    {
+      "id": "vrm-toolbar",
+      "type": "script",
+      "position": "right",
+      "command": "\"$PACKAGE_DIR/vrm.sh\"",
+      "events": ["world.walther.vrm-toolbar.update"],
+      "interval": 30
+    }
+  ]
+}
