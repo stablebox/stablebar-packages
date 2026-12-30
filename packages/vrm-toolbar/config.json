@@ -1,0 +1,30 @@
+{
+  "widgets": [
+    {
+      "id": "vrm-toolbar",
+      "type": "script",
+      "position": "right",
+      "command": "\"$PACKAGE_DIR/vrm.sh\"",
+      "events": [
+        "world.walther.vrm-toolbar.update"
+      ],
+      "interval": 30,
+      "popup": {
+        "style": {},
+        "layout": {
+          "type": "column",
+          "children": [
+            {
+              "type": "menu"
+            },
+            {
+              "type": "button",
+              "title": "Open VRM Toolbar",
+              "onClick": "open -b world.walther.vrm-toolbar"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

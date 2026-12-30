@@ -1,0 +1,23 @@
+{
+  "focus": "popup",
+  "states": [
+    {
+      "outputs": {
+        "vrm-toolbar": {
+          "text": "87 %  412 W",
+          "icon": "bolt.fill",
+          "menu": [
+            {
+              "title": "Battery",
+              "detail": "87 %"
+            },
+            {
+              "title": "Solar yield",
+              "detail": "412 W"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
