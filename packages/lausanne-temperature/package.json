@@ -1,0 +1,14 @@
+{
+  "author" : "Seb-GRAF",
+  "description" : "Shows the current temperature in Lausanne, with feels-like, humidity and wind, from Open-Meteo.",
+  "entry" : "config.json",
+  "hosts" : [
+    "api.open-meteo.com"
+  ],
+  "id" : "lausanne-temperature",
+  "kind" : "widgets",
+  "name" : "Lausanne temperature",
+  "repository" : "https://github.com/stablebox/stablebar-packages",
+  "screenshot" : "preview.png",
+  "version" : "1.0.0"
+}
