@@ -7,9 +7,14 @@
           "text": "87 %  412 W",
           "icon": "bolt.fill",
           "menu": [
-            { "title": "Battery", "detail": "87 %" },
-            { "title": "Solar yield", "detail": "412 W" },
-            { "title": "Open VRM Toolbar", "onClick": "open -b world.walther.vrm-toolbar" }
+            {
+              "title": "Battery",
+              "detail": "87 %"
+            },
+            {
+              "title": "Solar yield",
+              "detail": "412 W"
+            }
           ]
         }
       }

@@ -14,5 +14,5 @@ The widget stays hidden while the app isn't running or no value is set to Stable
 ## How it works
 
 The app writes the widget's JSON to `~/Library/Application Support/VRM Toolbar/stablebar.json` and posts
-the `world.walther.vrm-toolbar.update` distributed notification. `vrm.sh` prints that file. It makes no
-network requests and never sees your VRM access token.
+the `world.walther.vrm-toolbar.update` distributed notification. `vrm.sh` reads that file and passes on only
+its display strings, never a command. It makes no network requests and never sees your VRM access token.
