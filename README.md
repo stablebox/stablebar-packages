@@ -59,6 +59,7 @@ Clock & date, Battery, System monitor, Network and Calendar now ship with Stable
 | <img src="packages/tailscale/preview.png" width="260" alt=""> | **[Tailscale](packages/tailscale)**<br>Shows whether your Tailscale VPN is connected, with your Tailscale IP in its tooltip. Click it to connect or disconnect, pick an exit node, copy a device's IP, change settings, switch accounts or open Tailscale's menu. | Runs commands<br>Permissions: accessibility |
 | <img src="packages/tunnelblick/preview.png" width="260" alt=""> | **[Tunnelblick](packages/tunnelblick)**<br>Shows whether Tunnelblick is connected, connecting or disconnected. Click it to connect or disconnect each VPN, or open Tunnelblick's menu. | Runs commands<br>Permissions: automation, accessibility |
 | <img src="packages/weather/preview.png" width="260" alt=""> | **[Weather](packages/weather)**<br>Shows the current temperature and conditions from wttr.in, with feels-like, humidity, wind and today's high and low. | Runs commands<br>Contacts wttr.in |
+| <img src="packages/workbench-20/preview.png" width="260" alt=""> | **[Workbench 2.0](packages/workbench-20)**<br>The gray 3D gadgets of Workbench 2.0: raised keys, blue highlights, square corners and pixel app icons. | No commands |
 | <img src="packages/workstation/preview.png" width="260" alt=""> | **[Workstation](packages/workstation)**<br>A 90s workstation desktop: beveled gray keys on a teal strip, a navy focused workspace and a sunken clock, set in Tahoma. Graphite in dark. | No commands |
 <!-- /packages -->
 

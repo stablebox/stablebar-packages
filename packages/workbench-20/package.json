@@ -1,0 +1,12 @@
+{
+  "id": "workbench-20",
+  "name": "Workbench 2.0",
+  "version": "1.0.0",
+  "kind": "theme",
+  "entry": "config.json",
+  "description": "The gray 3D gadgets of Workbench 2.0: raised keys, blue highlights, square corners and pixel app icons.",
+  "author": "svenwal",
+  "minimumVersion": "0.22.0",
+  "repository": "https://github.com/stablebox/stablebar-packages",
+  "screenshot": "preview.png"
+}
