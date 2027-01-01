@@ -6,7 +6,7 @@
   "entry": "config.json",
   "description": "The white title bar of Workbench 1.3: blue text, orange highlights, square corners and pixel app icons.",
   "author": "svenwal",
-  "minimumVersion": "0.22.0",
+  "minimumVersion": "0.26.0",
   "repository": "https://github.com/stablebox/stablebar-packages",
   "screenshot": "preview.png"
 }
