@@ -1,0 +1,158 @@
+{
+  "tokens": {
+    "surface": "#FFFFFF",
+    "surfaceRaised": "#DDE8F5",
+    "text": "#0055AA",
+    "textMuted": "#3D77B8",
+    "accent": "#FF8800",
+    "track": "#B8CDE6",
+    "hairline": "#0055AA",
+    "warning": "#A85400",
+    "critical": "#C00000"
+  },
+  "bar": {
+    "textFollowsBackground": false,
+    "height": 28,
+    "margin": 0,
+    "inset": 6,
+    "spacing": 4,
+    "style": {
+      "background": "#FFFFFF",
+      "cornerRadius": 0,
+      "borderColor": "#0055AA",
+      "borderWidth": 3,
+      "borderEdges": "bottom"
+    }
+  },
+  "defaults": {
+    "foreground": "@token.text",
+    "accent": "@token.accent",
+    "accentText": "#000022",
+    "cornerRadius": 0,
+    "fontName": "Monaco",
+    "fontSize": 12,
+    "fontWeight": "regular",
+    "paddingHorizontal": 7,
+    "paddingVertical": 0,
+    "height": 20,
+    "appIcons": "pixel",
+    "appIconColors": [
+      "#000022",
+      "#0055AA",
+      "#FF8800",
+      "#FFFFFF"
+    ],
+    "hoverBackground": "#FF8800",
+    "hoverForeground": "#000022",
+    "states": {
+      "open": {
+        "background": "#FF8800",
+        "foreground": "#000022"
+      },
+      "warning": {
+        "foreground": "@token.warning",
+        "accent": "@token.warning"
+      },
+      "critical": {
+        "foreground": "@token.critical",
+        "accent": "@token.critical"
+      },
+      "muted": {
+        "foreground": "@token.textMuted"
+      }
+    },
+    "background": null,
+    "borderColor": null,
+    "shadowColor": null
+  },
+  "popupDefaults": {
+    "foreground": "@token.text",
+    "background": "#FFFFFF",
+    "borderColor": "#0055AA",
+    "borderWidth": 3,
+    "cornerRadius": 0,
+    "shadowColor": "#000022",
+    "shadowRadius": 0,
+    "shadowOffsetX": 4,
+    "shadowOffsetY": 4,
+    "accent": "@token.accent",
+    "accentText": "#000022",
+    "paddingHorizontal": 14,
+    "paddingVertical": 12,
+    "fontName": "Monaco",
+    "fontSize": 12
+  },
+  "roles": {
+    "primary": {
+      "foreground": "@token.text"
+    },
+    "secondary": {
+      "foreground": "@token.textMuted"
+    },
+    "heading": {
+      "fontSize": 13,
+      "fontWeight": "bold"
+    },
+    "key": {
+      "foreground": "@token.textMuted"
+    },
+    "button": {
+      "background": "#FFFFFF",
+      "foreground": "@token.text",
+      "borderColor": "#0055AA",
+      "borderWidth": 1.5,
+      "cornerRadius": 0,
+      "paddingHorizontal": 12,
+      "paddingVertical": 4,
+      "states": {
+        "hover": {
+          "background": "#FF8800",
+          "foreground": "#000022"
+        }
+      }
+    },
+    "meter": {
+      "accent": "@token.accent",
+      "background": "@token.track",
+      "cornerRadius": 0
+    },
+    "slider": {
+      "height": 20,
+      "cornerRadius": 0,
+      "background": "@token.track"
+    },
+    "separator": {
+      "foreground": "#00000000",
+      "background": "@token.hairline",
+      "height": 2
+    }
+  },
+  "workspaceDefaults": {
+    "indicator": "background",
+    "style": {
+      "foreground": "@token.text",
+      "cornerRadius": 0,
+      "height": 20,
+      "paddingHorizontal": 6,
+      "spacing": 3,
+      "states": {
+        "focused": {
+          "background": "#FF8800",
+          "foreground": "#000022",
+          "fontWeight": "bold"
+        },
+        "visible": {
+          "borderColor": "#0055AA",
+          "borderWidth": 1
+        },
+        "empty": {
+          "foreground": "@token.textMuted"
+        }
+      }
+    },
+    "appStyle": {
+      "width": 20,
+      "height": 20
+    }
+  }
+}
