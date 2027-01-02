@@ -6,6 +6,7 @@
   "dock-badges": { "category": "apps", "symbol": "app.badge" },
   "github-notifications": { "category": "developer", "symbol": "bell" },
   "homebrew-outdated": { "category": "developer", "symbol": "mug" },
+  "network-details": { "category": "system", "symbol": "network" },
   "now-playing": { "category": "utilities", "symbol": "music.note" },
   "openvpn-connect": { "category": "utilities", "symbol": "network.badge.shield.half.filled" },
   "proton-vpn": { "category": "utilities", "symbol": "checkmark.shield" },

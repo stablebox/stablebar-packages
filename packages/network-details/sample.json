@@ -1,0 +1,36 @@
+{
+  "states": [
+    {
+      "name": "Connected",
+      "outputs": {
+        "ip": {
+          "text": "",
+          "fields": {
+            "local": "192.168.1.20",
+            "public": "203.0.113.7",
+            "iface": "en0",
+            "updated": "Checked 15:20",
+            "localCopy": "doc.on.doc",
+            "publicCopy": "doc.on.doc"
+          }
+        }
+      }
+    },
+    {
+      "name": "No internet",
+      "outputs": {
+        "ip": {
+          "text": "",
+          "fields": {
+            "local": "192.168.1.20",
+            "public": "No internet",
+            "iface": "en0",
+            "updated": "",
+            "localCopy": "doc.on.doc",
+            "publicCopy": ""
+          }
+        }
+      }
+    }
+  ]
+}

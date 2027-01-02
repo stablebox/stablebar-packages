@@ -1,0 +1,17 @@
+{
+  "id": "network-details",
+  "name": "Network details",
+  "version": "1.0.0",
+  "description": "Shows upload and download speeds. Click it for a live graph and your local and public IP addresses, each with a copy button. Asks api.ipify.org for the public address.",
+  "author": "dogukannozturkk",
+  "repository": "https://github.com/stablebox/stablebar-packages",
+  "entry": "config.json",
+  "screenshot": "preview.png",
+  "minimumVersion": "0.26.0",
+  "requires": [
+    "jq"
+  ],
+  "hosts": [
+    "api.ipify.org"
+  ]
+}
