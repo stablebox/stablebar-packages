@@ -10,6 +10,7 @@
   "openvpn-connect": { "category": "utilities", "symbol": "network.badge.shield.half.filled" },
   "proton-vpn": { "category": "utilities", "symbol": "checkmark.shield" },
   "quick-ask": { "category": "developer", "symbol": "sparkles" },
+  "ripple-dock": { "category": "apps", "symbol": "dock.rectangle" },
   "status-ring": { "category": "system", "symbol": "gauge.open.with.lines.needle.33percent" },
   "tailscale": { "category": "utilities", "symbol": "circle.grid.3x3" },
   "tunnelblick": { "category": "utilities", "symbol": "lock.shield" },

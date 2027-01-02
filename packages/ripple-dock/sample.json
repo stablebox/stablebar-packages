@@ -1,0 +1,180 @@
+{
+  "states": [
+    {
+      "outputs": {
+        "ripple-dock-apps": {
+          "fields": {
+            "dots": "1",
+            "extra": "",
+            "summary": "5 open · 3 pinned"
+          },
+          "lists": {
+            "apps": [
+              {
+                "id": "com.apple.finder",
+                "name": "Finder",
+                "path": "/System/Library/CoreServices/Finder.app",
+                "status": "Open",
+                "statusStyle": "normalText",
+                "pinIcon": "pin.fill",
+                "pinAction": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" unpin 'com.apple.finder'",
+                "right": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" right 'com.apple.finder'"
+              },
+              {
+                "id": "com.apple.Safari",
+                "name": "Safari",
+                "path": "/Applications/Safari.app",
+                "status": "Front",
+                "statusStyle": "activeText",
+                "pinIcon": "pin.fill",
+                "pinAction": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" unpin 'com.apple.Safari'",
+                "right": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" right 'com.apple.Safari'",
+                "left": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" left 'com.apple.Safari'"
+              },
+              {
+                "id": "com.apple.Terminal",
+                "name": "Terminal",
+                "path": "/System/Applications/Utilities/Terminal.app",
+                "status": "Closed",
+                "statusStyle": "normalText",
+                "pinIcon": "pin.fill",
+                "pinAction": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" unpin 'com.apple.Terminal'",
+                "left": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" left 'com.apple.Terminal'"
+              },
+              {
+                "id": "com.apple.MobileSMS",
+                "name": "Messages",
+                "path": "/System/Applications/Messages.app",
+                "status": "Open",
+                "statusStyle": "normalText",
+                "pinIcon": "pin",
+                "pinAction": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" pin 'com.apple.MobileSMS'"
+              },
+              {
+                "id": "com.apple.Music",
+                "name": "Music",
+                "path": "/System/Applications/Music.app",
+                "status": "Open",
+                "statusStyle": "normalText",
+                "pinIcon": "pin",
+                "pinAction": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" pin 'com.apple.Music'"
+              },
+              {
+                "id": "com.apple.Notes",
+                "name": "Notes",
+                "path": "/System/Applications/Notes.app",
+                "status": "Hidden",
+                "statusStyle": "normalText",
+                "pinIcon": "pin",
+                "pinAction": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" pin 'com.apple.Notes'"
+              }
+            ],
+            "strip": [
+              {
+                "activate": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" toggle 'com.apple.finder'",
+                "id": "com.apple.finder",
+                "path": "/System/Library/CoreServices/Finder.app",
+                "tile": "launched",
+                "marker": "openMark"
+              },
+              {
+                "activate": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" hide 'com.apple.Safari'",
+                "id": "com.apple.Safari",
+                "path": "/Applications/Safari.app",
+                "tile": "current",
+                "marker": "activeMark"
+              },
+              {
+                "activate": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" toggle 'com.apple.Terminal'",
+                "id": "com.apple.Terminal",
+                "path": "/System/Applications/Utilities/Terminal.app",
+                "tile": "inactive",
+                "marker": "blank"
+              },
+              {
+                "activate": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" toggle 'com.apple.MobileSMS'",
+                "id": "com.apple.MobileSMS",
+                "path": "/System/Applications/Messages.app",
+                "tile": "launched",
+                "marker": "openMark",
+                "separator": "1"
+              },
+              {
+                "activate": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" toggle 'com.apple.Music'",
+                "id": "com.apple.Music",
+                "path": "/System/Applications/Music.app",
+                "tile": "launched",
+                "marker": "openMark"
+              },
+              {
+                "activate": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" toggle 'com.apple.Notes'",
+                "id": "com.apple.Notes",
+                "path": "/System/Applications/Notes.app",
+                "tile": "sleeping",
+                "marker": "hiddenMark"
+              }
+            ]
+          },
+          "styles": {
+            "activeMark": {
+              "accent": {
+                "dark": "#80DEF0",
+                "light": "#05798C"
+              },
+              "width": 14
+            },
+            "activeText": {
+              "fontWeight": "semibold",
+              "foreground": {
+                "dark": "#80DEF0",
+                "light": "#05798C"
+              }
+            },
+            "blank": {
+              "accent": "#00000000",
+              "opacity": 0,
+              "width": 6
+            },
+            "current": {
+              "background": {
+                "dark": "#80DEF026",
+                "light": "#087D9221"
+              }
+            },
+            "hiddenMark": {
+              "accent": {
+                "dark": "#8EAABA",
+                "light": "#527284"
+              },
+              "width": 4
+            },
+            "inactive": {
+              "opacity": 0.63
+            },
+            "launched": {
+              "opacity": 1
+            },
+            "normalText": {
+              "opacity": 0.9
+            },
+            "openMark": {
+              "accent": {
+                "dark": "#8EAABA",
+                "light": "#527284"
+              },
+              "width": 6
+            },
+            "sleeping": {
+              "opacity": 0.82
+            }
+          },
+          "text": "",
+          "values": {
+            "line": 1,
+            "hoverSize": 27
+          }
+        }
+      }
+    }
+  ]
+}
