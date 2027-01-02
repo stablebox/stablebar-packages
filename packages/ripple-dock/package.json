@@ -1,0 +1,28 @@
+{
+  "id": "ripple-dock",
+  "name": "Ripple Dock",
+  "version": "1.2.0",
+  "minimumVersion": "0.26.0",
+  "description": "Pin and reorder apps in a centered strip, magnify nearby icons on hover, and click the active app to hide it.",
+  "author": "muratsalikk",
+  "repository": "https://github.com/stablebox/stablebar-packages/tree/main/packages/ripple-dock",
+  "screenshot": "preview.png",
+  "entry": "config.json",
+  "requires": ["swiftc"],
+  "permissions": ["accessibility"],
+  "settings": {
+    "slots": {
+      "type": "string", "title": "Maximum icons",
+      "choices": ["8", "10", "12", "16", "18", "21", "24"], "default": "21"
+    },
+    "hoverSize": {
+      "type": "string", "title": "Icon size on hover (pt)",
+      "description": "Icons start at 22 pt. Nearby icons grow downwards with the one under the pointer. Keep the strip centered by itself on a top bar.",
+      "choices": ["Off", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60"], "default": "27"
+    },
+    "activeClick": {
+      "type": "string", "title": "Clicking the active app",
+      "choices": ["Hide", "Keep active"], "default": "Hide"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "com.apple.finder",
+    "path": "/System/Library/CoreServices/Finder.app"
+  },
+  {
+    "id": "com.apple.Safari",
+    "path": "/Applications/Safari.app"
+  },
+  {
+    "id": "com.apple.Terminal",
+    "path": "/System/Applications/Utilities/Terminal.app"
+  }
+]

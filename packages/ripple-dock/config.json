@@ -1,0 +1,136 @@
+{
+  "providers": {
+    "ripple-dock-apps": {
+      "type": "stream",
+      "command": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" watch",
+      "environment": {
+        "DOCK_LIMIT": "@setting.slots",
+        "DOCK_ACTIVE_CLICK": "@setting.activeClick",
+        "DOCK_HOVER_SIZE": "@setting.hoverSize"
+      },
+      "interval": 2,
+      "whenVisible": true
+    }
+  },
+  "widgets": [
+    {
+      "id": "ripple-dock",
+      "type": "provider",
+      "provider": "ripple-dock-apps",
+      "position": "center",
+      "icon": "dock.rectangle",
+      "tooltip": null,
+      "actions": { "mouseEntered": "exec /bin/bash \"$PACKAGE_DIR/scripts/dock.sh\" hover", "rightClick": "\"$STABLEBAR\" --popup ripple-dock-menu" },
+      "style": {
+        "appIcons": "color", "paddingHorizontal": 0, "paddingVertical": 0,
+        "height": 26, "spacing": 0, "background": "#00000000", "hoverBackground": "#00000000"
+      },
+      "layout": {
+        "type": "list", "orientation": "horizontal", "source": "strip",
+        "style": { "spacing": 2 },
+        "row": {
+          "type": "row", "style": { "spacing": 0 },
+          "children": [
+            {
+              "type": "row", "alignment": "center", "hideWhenEmpty": "separator",
+              "style": { "width": 9 },
+              "children": [
+                { "type": "text", "text": " ", "style": { "fontSize": 1, "width": 1, "height": 14, "background": { "light": "#35485740", "dark": "#D2E9FF3D" } } }
+              ]
+            },
+            {
+              "type": "column", "alignment": "center", "onClickField": "activate",
+              "styleField": "tile",
+              "style": {
+                "spacing": 0, "width": 28, "height": 26, "paddingHorizontal": 0, "paddingVertical": 1,
+                "cornerRadius": 6,
+                "states": { "hover": { "opacity": 1, "background": { "light": "#264B651C", "dark": "#BEDAFF26" } } }
+              },
+              "children": [
+                {
+                  "type": "image", "source": "path", "alignment": "center",
+                  "style": { "width": 22, "height": 22, "cornerRadius": 0 }
+                },
+                {
+                  "type": "row", "alignment": "center", "style": { "width": 28, "height": 2, "spacing": 0 },
+                  "children": [
+                    { "type": "progress", "source": "line", "height": 2, "styleField": "marker",
+                      "style": { "width": 6, "cornerRadius": 1, "background": "#00000000" } }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ripple-dock-menu",
+      "type": "provider", "provider": "ripple-dock-apps", "position": "right",
+      "icon": "ellipsis", "tooltip": "Apps and pins",
+      "style": {
+        "appIcons": "color", "fontName": "system", "fontSize": 11, "fontWeight": "semibold",
+        "height": 24, "paddingHorizontal": 4, "paddingVertical": 0, "cornerRadius": 6
+      },
+      "layout": {
+        "type": "row", "alignment": "center", "style": { "spacing": 0 },
+        "children": [
+          { "type": "symbol", "name": "ellipsis", "hideWhenEmpty": "dots", "style": { "iconSize": 12, "width": 14 } },
+          { "type": "field", "field": "extra", "hideWhenEmpty": "extra" }
+        ]
+      },
+      "popup": {
+        "alignment": "center",
+        "dismissOnAction": true,
+        "style": {
+          "width": 352, "fontName": "system", "fontSize": 13, "fontWeight": "regular",
+          "paddingVertical": 12, "paddingHorizontal": 12, "cornerRadius": 14, "spacing": 8
+        },
+        "layout": {
+          "type": "column", "style": { "spacing": 8 },
+          "children": [
+            {
+              "type": "row", "style": { "paddingHorizontal": 5 },
+              "children": [
+                { "type": "text", "text": "Apps", "style": { "fontSize": 15, "fontWeight": "semibold" } },
+                { "type": "field", "field": "summary", "alignment": "trailing", "role": "secondary", "style": { "fontSize": 11 } }
+              ]
+            },
+            { "type": "divider" },
+            {
+              "type": "list", "source": "apps", "maxHeight": 430, "style": { "spacing": 2 },
+              "row": {
+                "type": "row", "style": { "spacing": 2, "height": 32 },
+                "children": [
+                  {
+                    "type": "row", "openField": "id", "style": {
+                      "paddingHorizontal": 5, "height": 30, "spacing": 7, "cornerRadius": 7,
+                      "hoverBackground": { "light": "#1B416A12", "dark": "#C2E3FF1C" }
+                    },
+                    "children": [
+                      { "type": "image", "source": "path", "style": { "width": 23, "height": 23, "cornerRadius": 0 } },
+                      { "type": "field", "field": "name", "style": { "fontWeight": "medium", "width": 132 }, "scrollSpeed": 26 },
+                      { "type": "field", "field": "status", "alignment": "trailing", "role": "secondary", "styleField": "statusStyle", "style": { "fontSize": 11, "width": 42 } }
+                    ]
+                  },
+                  {
+                    "type": "symbol", "name": "chevron.left", "alignment": "center", "onClickField": "left", "hideWhenEmpty": "left",
+                    "style": { "iconSize": 11, "width": 26, "height": 26, "cornerRadius": 6, "hoverBackground": { "light": "#1B416A17", "dark": "#C2E3FF24" } }
+                  },
+                  {
+                    "type": "symbol", "name": "chevron.right", "alignment": "center", "onClickField": "right", "hideWhenEmpty": "right",
+                    "style": { "iconSize": 11, "width": 26, "height": 26, "cornerRadius": 6, "hoverBackground": { "light": "#1B416A17", "dark": "#C2E3FF24" } }
+                  },
+                  {
+                    "type": "symbol", "source": "pinIcon", "onClickField": "pinAction", "alignment": "center",
+                    "style": { "iconSize": 13, "width": 28, "height": 26, "cornerRadius": 6, "hoverBackground": { "light": "#1B416A17", "dark": "#C2E3FF24" } }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
