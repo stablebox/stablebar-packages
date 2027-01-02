@@ -1,0 +1,356 @@
+{
+  "tokens": {
+    "surfaceRaised": {
+      "light": "#ffffff",
+      "dark": "#36383c"
+    },
+    "textMuted": {
+      "light": "#6e6e73",
+      "dark": "#a1a1a6"
+    }
+  },
+  "providers": {
+    "net": {
+      "type": "network",
+      "interval": 2
+    },
+    "ip": {
+      "type": "command",
+      "command": "\"$PACKAGE_DIR/scripts/status.sh\"",
+      "interval": 30,
+      "events": [
+        "wifiChange",
+        "wake"
+      ]
+    },
+    "network-details": {
+      "type": "merge",
+      "providers": [
+        "net",
+        "ip"
+      ]
+    }
+  },
+  "widgets": [
+    {
+      "id": "network-details",
+      "type": "provider",
+      "provider": "network-details",
+      "position": "right",
+      "layout": {
+        "type": "column",
+        "style": {
+          "spacing": 0,
+          "height": 16
+        },
+        "children": [
+          {
+            "type": "row",
+            "style": {
+              "spacing": 3,
+              "height": 10
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "↑",
+                "alignment": "leading",
+                "style": {
+                  "fontSize": 8,
+                  "width": 8,
+                  "height": 10
+                }
+              },
+              {
+                "type": "field",
+                "field": "net.uploadValue",
+                "alignment": "trailing",
+                "style": {
+                  "fontSize": 9.5,
+                  "fontWeight": "semibold",
+                  "width": 22,
+                  "height": 10
+                }
+              },
+              {
+                "type": "field",
+                "field": "net.uploadUnit",
+                "alignment": "leading",
+                "style": {
+                  "fontSize": 8,
+                  "width": 8,
+                  "height": 10
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "style": {
+              "spacing": 3,
+              "height": 10
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "↓",
+                "alignment": "leading",
+                "style": {
+                  "fontSize": 8,
+                  "width": 8,
+                  "height": 10
+                }
+              },
+              {
+                "type": "field",
+                "field": "net.downloadValue",
+                "alignment": "trailing",
+                "style": {
+                  "fontSize": 9.5,
+                  "fontWeight": "semibold",
+                  "width": 22,
+                  "height": 10
+                }
+              },
+              {
+                "type": "field",
+                "field": "net.downloadUnit",
+                "alignment": "leading",
+                "style": {
+                  "fontSize": 8,
+                  "width": 8,
+                  "height": 10
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "popup": {
+        "dismissOnAction": false,
+        "onOpen": "\"$PACKAGE_DIR/scripts/action.sh\" refresh 30",
+        "style": {
+          "width": 260,
+          "paddingHorizontal": 12,
+          "paddingVertical": 12,
+          "spacing": 4
+        },
+        "layout": {
+          "type": "column",
+          "children": [
+            {
+              "type": "row",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 4,
+                "spacing": 8
+              },
+              "children": [
+                {
+                  "type": "column",
+                  "alignment": "leading",
+                  "style": {
+                    "spacing": 1
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "↓ Download",
+                      "alignment": "leading",
+                      "style": {
+                        "foreground": "@token.textMuted",
+                        "fontSize": 11
+                      }
+                    },
+                    {
+                      "type": "field",
+                      "field": "net.downloadRate",
+                      "alignment": "leading",
+                      "style": {
+                        "fontSize": 15,
+                        "fontWeight": "semibold"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "column",
+                  "alignment": "leading",
+                  "style": {
+                    "spacing": 1
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "↑ Upload",
+                      "alignment": "leading",
+                      "style": {
+                        "foreground": "@token.textMuted",
+                        "fontSize": 11
+                      }
+                    },
+                    {
+                      "type": "field",
+                      "field": "net.uploadRate",
+                      "alignment": "leading",
+                      "style": {
+                        "fontSize": 15,
+                        "fontWeight": "semibold"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "graph",
+              "height": 44,
+              "source": "net.downloadActivity",
+              "mirrorSource": "net.uploadActivity",
+              "style": {
+                "paddingHorizontal": 8
+              }
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "row",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 4,
+                "spacing": 8
+              },
+              "children": [
+                {
+                  "type": "column",
+                  "alignment": "leading",
+                  "style": {
+                    "spacing": 1
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Local IP",
+                      "alignment": "leading",
+                      "style": {
+                        "foreground": "@token.textMuted",
+                        "fontSize": 11
+                      }
+                    },
+                    {
+                      "type": "field",
+                      "field": "ip.local",
+                      "alignment": "leading",
+                      "style": {
+                        "fontSize": 15,
+                        "fontWeight": "semibold"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "symbol",
+                  "source": "ip.localCopy",
+                  "hideWhenEmpty": "ip.localCopy",
+                  "onClick": "\"$PACKAGE_DIR/scripts/action.sh\" copy local",
+                  "style": {
+                    "width": 28,
+                    "height": 24
+                  }
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 4,
+                "spacing": 8
+              },
+              "children": [
+                {
+                  "type": "column",
+                  "alignment": "leading",
+                  "style": {
+                    "spacing": 1
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Public IP",
+                      "alignment": "leading",
+                      "style": {
+                        "foreground": "@token.textMuted",
+                        "fontSize": 11
+                      }
+                    },
+                    {
+                      "type": "field",
+                      "field": "ip.public",
+                      "alignment": "leading",
+                      "style": {
+                        "fontSize": 15,
+                        "fontWeight": "semibold"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "symbol",
+                  "source": "ip.publicCopy",
+                  "hideWhenEmpty": "ip.publicCopy",
+                  "onClick": "\"$PACKAGE_DIR/scripts/action.sh\" copy public",
+                  "style": {
+                    "width": 28,
+                    "height": 24
+                  }
+                }
+              ]
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "row",
+              "onClick": "\"$PACKAGE_DIR/scripts/action.sh\" refresh",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 6,
+                "spacing": 8,
+                "cornerRadius": 8,
+                "hoverBackground": "@token.surfaceRaised"
+              },
+              "children": [
+                {
+                  "type": "symbol",
+                  "name": "arrow.clockwise",
+                  "style": {
+                    "width": 18
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "Refresh",
+                  "alignment": "leading",
+                  "style": {}
+                },
+                {
+                  "type": "field",
+                  "field": "ip.updated",
+                  "hideWhenEmpty": "ip.updated",
+                  "alignment": "trailing",
+                  "style": {
+                    "foreground": "@token.textMuted",
+                    "fontSize": 11,
+                    "width": 120
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
