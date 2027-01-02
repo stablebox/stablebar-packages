@@ -1,0 +1,474 @@
+{
+  "tokens": {
+    "surfaceRaised": {
+      "light": "#ffffff",
+      "dark": "#36383c"
+    },
+    "textMuted": {
+      "light": "#6e6e73",
+      "dark": "#a1a1a6"
+    }
+  },
+  "widgets": [
+    {
+      "id": "elci",
+      "type": "script",
+      "position": "right",
+      "command": "\"$PACKAGE_DIR/scripts/status.sh\"",
+      "interval": 60,
+      "events": [
+        "com.dogukanozturk.ulak.statusChanged",
+        "wake"
+      ],
+      "environment": {
+        "BAR_SHOWS": "@setting.barShows"
+      },
+      "style": {
+        "states": {
+          "muted": {
+            "opacity": 0.5
+          }
+        }
+      },
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 5
+        },
+        "children": [
+          {
+            "type": "symbol",
+            "source": "icon"
+          },
+          {
+            "type": "field",
+            "field": "battery",
+            "hideWhenEmpty": "battery"
+          },
+          {
+            "type": "row",
+            "hideWhenEmpty": "count",
+            "style": {
+              "spacing": 2
+            },
+            "children": [
+              {
+                "type": "symbol",
+                "name": "bell.fill",
+                "style": {
+                  "iconSize": 10
+                }
+              },
+              {
+                "type": "field",
+                "field": "count"
+              }
+            ]
+          }
+        ]
+      },
+      "popup": {
+        "dismissOnAction": false,
+        "style": {
+          "width": 300,
+          "paddingHorizontal": 12,
+          "paddingVertical": 12,
+          "spacing": 6
+        },
+        "layout": {
+          "type": "column",
+          "children": [
+            {
+              "type": "field",
+              "field": "message",
+              "hideWhenEmpty": "message",
+              "style": {
+                "foreground": "@token.textMuted",
+                "paddingHorizontal": 8,
+                "paddingVertical": 6
+              }
+            },
+            {
+              "type": "list",
+              "source": "phones",
+              "row": {
+                "type": "column",
+                "style": {
+                  "spacing": 6,
+                  "paddingVertical": 4
+                },
+                "children": [
+                  {
+                    "type": "row",
+                    "style": {
+                      "paddingHorizontal": 8,
+                      "spacing": 8
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "name",
+                        "alignment": "leading",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": 15
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "field": "battery",
+                        "hideWhenEmpty": "battery",
+                        "style": {
+                          "width": 42
+                        },
+                        "alignment": "trailing"
+                      },
+                      {
+                        "type": "symbol",
+                        "source": "batteryIcon",
+                        "hideWhenEmpty": "batteryIcon",
+                        "style": {
+                          "width": 26
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "hideWhenEmpty": "title",
+                    "style": {
+                      "paddingHorizontal": 8,
+                      "spacing": 8
+                    },
+                    "children": [
+                      {
+                        "type": "column",
+                        "alignment": "leading",
+                        "style": {
+                          "spacing": 1
+                        },
+                        "children": [
+                          {
+                            "type": "field",
+                            "field": "title"
+                          },
+                          {
+                            "type": "field",
+                            "field": "artist",
+                            "hideWhenEmpty": "artist",
+                            "style": {
+                              "foreground": "@token.textMuted",
+                              "fontSize": 11
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "symbol",
+                        "name": "backward.fill",
+                        "hideWhenEmpty": "previous",
+                        "onClickField": "previous",
+                        "style": {
+                          "width": 26,
+                          "height": 22
+                        }
+                      },
+                      {
+                        "type": "symbol",
+                        "source": "playIcon",
+                        "hideWhenEmpty": "play",
+                        "onClickField": "play",
+                        "style": {
+                          "width": 26,
+                          "height": 22
+                        }
+                      },
+                      {
+                        "type": "symbol",
+                        "name": "forward.fill",
+                        "hideWhenEmpty": "next",
+                        "onClickField": "next",
+                        "style": {
+                          "width": 26,
+                          "height": 22
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "style": {
+                      "paddingHorizontal": 8,
+                      "spacing": 8
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "hideWhenEmpty": "ringLabel",
+                        "onClickField": "ring",
+                        "style": {
+                          "paddingHorizontal": 10,
+                          "paddingVertical": 6,
+                          "spacing": 6,
+                          "cornerRadius": 8,
+                          "background": "@token.surfaceRaised"
+                        },
+                        "children": [
+                          {
+                            "type": "symbol",
+                            "source": "ringIcon",
+                            "style": {
+                              "width": 22
+                            }
+                          },
+                          {
+                            "type": "field",
+                            "field": "ringLabel",
+                            "alignment": "leading"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "hideWhenEmpty": "dndLabel",
+                        "onClickField": "dnd",
+                        "style": {
+                          "paddingHorizontal": 10,
+                          "paddingVertical": 6,
+                          "spacing": 6,
+                          "cornerRadius": 8,
+                          "background": "@token.surfaceRaised"
+                        },
+                        "children": [
+                          {
+                            "type": "symbol",
+                            "source": "dndIcon",
+                            "style": {
+                              "width": 22
+                            }
+                          },
+                          {
+                            "type": "field",
+                            "field": "dndLabel",
+                            "alignment": "leading"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "hideWhenEmpty": "filesLabel",
+                        "onClickField": "files",
+                        "style": {
+                          "paddingHorizontal": 10,
+                          "paddingVertical": 6,
+                          "spacing": 6,
+                          "cornerRadius": 8,
+                          "background": "@token.surfaceRaised"
+                        },
+                        "children": [
+                          {
+                            "type": "symbol",
+                            "source": "filesIcon",
+                            "style": {
+                              "width": 22
+                            }
+                          },
+                          {
+                            "type": "field",
+                            "field": "filesLabel",
+                            "alignment": "leading"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "divider",
+              "hideWhenEmpty": "clipboard"
+            },
+            {
+              "type": "row",
+              "onClick": "\"$PACKAGE_DIR/scripts/control.sh\" clipboard",
+              "hideWhenEmpty": "clipboard",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 8,
+                "spacing": 10,
+                "cornerRadius": 8,
+                "hoverBackground": "@token.surfaceRaised"
+              },
+              "children": [
+                {
+                  "type": "symbol",
+                  "name": "doc.on.clipboard",
+                  "style": {
+                    "width": 18
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "Send clipboard to phone"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "onClick": "\"$PACKAGE_DIR/scripts/control.sh\" notifications",
+              "hideWhenEmpty": "clipboard",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 8,
+                "spacing": 10,
+                "cornerRadius": 8,
+                "hoverBackground": "@token.surfaceRaised"
+              },
+              "children": [
+                {
+                  "type": "symbol",
+                  "name": "bell.badge",
+                  "style": {
+                    "width": 18
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "Notifications"
+                },
+                {
+                  "type": "field",
+                  "field": "waiting",
+                  "hideWhenEmpty": "waiting",
+                  "style": {
+                    "foreground": "@token.textMuted",
+                    "width": 30
+                  },
+                  "alignment": "trailing"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "source": "recent",
+              "style": {
+                "spacing": 2
+              },
+              "row": {
+                "type": "row",
+                "style": {
+                  "spacing": 8,
+                  "paddingHorizontal": 8,
+                  "paddingVertical": 5,
+                  "cornerRadius": 8,
+                  "hoverBackground": "@token.surfaceRaised"
+                },
+                "children": [
+                  {
+                    "type": "column",
+                    "alignment": "leading",
+                    "onClick": "\"$PACKAGE_DIR/scripts/control.sh\" notifications",
+                    "style": {
+                      "spacing": 1
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "app",
+                        "alignment": "leading",
+                        "style": {
+                          "foreground": "@token.textMuted",
+                          "fontSize": 11
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "field": "title",
+                        "hideWhenEmpty": "title",
+                        "alignment": "leading",
+                        "style": {
+                          "fontWeight": "semibold"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "field": "text",
+                        "hideWhenEmpty": "text",
+                        "alignment": "leading",
+                        "style": {
+                          "fontSize": 12
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "onClickField": "copy",
+                    "style": {
+                      "width": 96,
+                      "spacing": 5,
+                      "paddingHorizontal": 8,
+                      "paddingVertical": 4,
+                      "cornerRadius": 6,
+                      "background": "@token.surfaceRaised"
+                    },
+                    "showWhen": {
+                      "field": "kind",
+                      "equals": "code"
+                    },
+                    "children": [
+                      {
+                        "type": "symbol",
+                        "source": "copyIcon",
+                        "style": {
+                          "width": 14,
+                          "iconSize": 11
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "field": "copyLabel",
+                        "alignment": "leading",
+                        "style": {
+                          "fontSize": 11
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "symbol",
+                    "source": "copyIcon",
+                    "onClickField": "copy",
+                    "showWhen": {
+                      "field": "kind",
+                      "equals": "text"
+                    },
+                    "style": {
+                      "width": 26,
+                      "height": 22,
+                      "iconSize": 12
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "field",
+              "field": "hint",
+              "hideWhenEmpty": "hint",
+              "wrap": true,
+              "alignment": "leading",
+              "style": {
+                "foreground": "@token.textMuted",
+                "fontSize": 11,
+                "paddingHorizontal": 8,
+                "paddingVertical": 4
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

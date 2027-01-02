@@ -4,6 +4,7 @@
   "amphetamine": { "category": "utilities", "symbol": "pills" },
   "dev-servers": { "category": "developer", "symbol": "server.rack" },
   "dock-badges": { "category": "apps", "symbol": "app.badge" },
+  "elci": { "category": "utilities", "symbol": "iphone" },
   "github-notifications": { "category": "developer", "symbol": "bell" },
   "homebrew-outdated": { "category": "developer", "symbol": "mug" },
   "now-playing": { "category": "utilities", "symbol": "music.note" },

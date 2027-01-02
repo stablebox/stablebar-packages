@@ -1,0 +1,26 @@
+{
+  "id": "elci",
+  "name": "Elci",
+  "version": "1.1.1",
+  "description": "Shows your Android phone's battery and notifications, rings the phone, controls its music and Do Not Disturb, and sends it files and your clipboard. Needs the Elci app on your Mac and phone, from elci.tolkriv.site.",
+  "author": "dogukannozturkk",
+  "repository": "https://github.com/stablebox/stablebar-packages",
+  "entry": "config.json",
+  "screenshot": "preview.png",
+  "minimumVersion": "0.25.0",
+  "permissions": [
+    "automation"
+  ],
+  "settings": {
+    "barShows": {
+      "type": "string",
+      "title": "Bar shows",
+      "default": "Battery and notifications",
+      "choices": [
+        "Battery and notifications",
+        "Battery",
+        "Notifications"
+      ]
+    }
+  }
+}

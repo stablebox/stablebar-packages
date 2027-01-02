@@ -1,0 +1,135 @@
+{
+  "states": [
+    {
+      "name": "Connected",
+      "outputs": {
+        "elci": {
+          "text": "",
+          "icon": "iphone",
+          "fields": {
+            "battery": "78%",
+            "count": "3",
+            "waiting": "3",
+            "message": "",
+            "clipboard": "Send clipboard to phone",
+            "hint": ""
+          },
+          "lists": {
+            "phones": [
+              {
+                "name": "Pixel 9 Pro",
+                "battery": "78%",
+                "batteryIcon": "battery.75percent",
+                "ring": "true",
+                "ringLabel": "Ring",
+                "ringIcon": "bell.and.waves.left.and.right",
+                "dnd": "true",
+                "dndLabel": "DND",
+                "dndIcon": "moon",
+                "title": "Clair de Lune",
+                "artist": "Claude Debussy",
+                "previous": "true",
+                "play": "true",
+                "playIcon": "pause.fill",
+                "next": "true",
+                "files": "true",
+                "filesLabel": "Files",
+                "filesIcon": "folder"
+              }
+            ],
+            "recent": [
+              {
+                "app": "Messages",
+                "title": "Alex",
+                "text": "Are we still on for lunch at 1?",
+                "kind": "text",
+                "copy": "true",
+                "copyIcon": "doc.on.doc",
+                "copyLabel": "Copy code"
+              },
+              {
+                "app": "Calendar",
+                "title": "Design review",
+                "text": "In 15 minutes · Room 4",
+                "kind": "text",
+                "copy": "true",
+                "copyIcon": "doc.on.doc",
+                "copyLabel": "Copy code"
+              },
+              {
+                "app": "Bank",
+                "title": "",
+                "text": "One-time code",
+                "kind": "code",
+                "copy": "true",
+                "copyIcon": "doc.on.doc",
+                "copyLabel": "Copy code"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Low battery",
+      "outputs": {
+        "elci": {
+          "text": "",
+          "icon": "iphone",
+          "state": "warning",
+          "fields": {
+            "battery": "12%",
+            "count": "",
+            "waiting": "",
+            "message": "",
+            "clipboard": "Send clipboard to phone",
+            "hint": ""
+          },
+          "lists": {
+            "phones": [
+              {
+                "name": "Pixel 9 Pro",
+                "battery": "12%",
+                "batteryIcon": "battery.0percent",
+                "ring": "true",
+                "ringLabel": "Ring",
+                "ringIcon": "bell.and.waves.left.and.right",
+                "dnd": "true",
+                "dndLabel": "DND",
+                "dndIcon": "moon",
+                "title": "",
+                "artist": "",
+                "previous": "",
+                "play": "",
+                "playIcon": "pause.fill",
+                "next": "",
+                "files": "true",
+                "filesLabel": "Files",
+                "filesIcon": "folder"
+              }
+            ],
+            "recent": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Not running",
+      "outputs": {
+        "elci": {
+          "text": "",
+          "icon": "iphone.slash",
+          "state": "muted",
+          "fields": {
+            "message": "Elci isn't running",
+            "hint": ""
+          },
+          "lists": {
+            "phones": [],
+            "recent": []
+          }
+        }
+      }
+    }
+  ]
+}
